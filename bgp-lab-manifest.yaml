@@ -1,0 +1,804 @@
+# Manifest file for BGP lab with FRR and Multus CNI
+# This file includes NetworkAttachmentDefinitions, ConfigMaps for FRR configurations, and Pod definitions.
+
+# NetworkAttachmentDefinitions for Multus CNI with Whereabouts IPAM
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: superspine-spine1-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "ss-spine1-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.1.1.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: superspine-spine2-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "ss-spine2-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.1.2.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: superspine2-spine1-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "ss2-spine1-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.1.3.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: superspine2-spine2-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "ss2-spine2-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.1.4.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: spine1-leaf1-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "spine1-leaf1-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.2.1.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: spine1-leaf2-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "spine1-leaf2-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.2.2.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: spine1-leaf3-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "spine1-leaf3-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.2.3.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: spine2-leaf1-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "spine2-leaf1-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.2.4.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: spine2-leaf2-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "spine2-leaf2-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.2.5.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: spine2-leaf3-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "spine2-leaf3-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "10.2.6.0/30"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: leaf1-access-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "leaf1-access-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "192.168.1.0/24"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: leaf2-access-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "leaf2-access-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "192.168.2.0/24"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: leaf3-access-net
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "leaf3-access-br",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "192.168.3.0/24"
+    }
+  }'
+
+---
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: leaf3-access-net2
+  namespace: bgp-lab
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "type": "bridge",
+    "bridge": "leaf3-access-br2",
+    "isGateway": false,
+    "ipMasq": false,
+    "ipam": {
+      "type": "whereabouts",
+      "range": "192.168.4.0/24"
+    }
+  }'
+
+# ConfigMaps for FRR configurations
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: superspine1-config
+  namespace: bgp-lab
+data:
+  frr.conf: |
+    frr version 8.0
+    frr defaults traditional
+    hostname superspine1
+    log syslog informational
+    !
+    router bgp 65000
+    bgp router-id 10.0.0.1
+    bgp log-neighbor-changes
+    no bgp ebgp-requires-policy
+    exit
+    !
+    end
+    line vty
+    
+  daemons: |
+    bgpd=yes
+    ospfd=no
+    ospf6d=no
+    ripd=no
+    ripngd=no
+    isisd=no
+    pimd=no
+    ldpd=no
+    nhrpd=no
+    eigrpd=no
+    babeld=no
+    sharpd=no
+    pbrd=no
+    bfdd=no
+    fabricd=no
+    vrrpd=no
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: superspine2-config
+  namespace: bgp-lab
+data:
+  frr.conf: |
+    frr version 8.0
+    frr defaults traditional
+    hostname superspine2
+    log syslog informational
+    !
+    router bgp 65000
+    bgp router-id 10.0.0.2
+    bgp log-neighbor-changes
+    no bgp ebgp-requires-policy
+    exit
+    !
+    end
+    line vty
+  daemons: |
+    bgpd=yes
+    ospfd=no
+    ospf6d=no
+    ripd=no
+    ripngd=no
+    isisd=no
+    pimd=no
+    ldpd=no
+    nhrpd=no
+    eigrpd=no
+    babeld=no
+    sharpd=no
+    pbrd=no
+    bfdd=no
+    fabricd=no
+    vrrpd=no
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: spine1-config
+  namespace: bgp-lab
+data:
+  frr.conf: |
+    frr version 8.0
+    frr defaults traditional
+    hostname spine1
+    log syslog informational
+    !
+    router bgp 65001
+    bgp router-id 10.1.0.1
+    bgp log-neighbor-changes
+    no bgp ebgp-requires-policy
+    exit
+    !
+    end
+    line vty
+    
+  daemons: |
+    bgpd=yes
+    ospfd=no
+    ospf6d=no
+    ripd=no
+    ripngd=no
+    isisd=no
+    pimd=no
+    ldpd=no
+    nhrpd=no
+    eigrpd=no
+    babeld=no
+    sharpd=no
+    pbrd=no
+    bfdd=no
+    fabricd=no
+    vrrpd=no
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: spine2-config
+  namespace: bgp-lab
+data:
+  frr.conf: |
+    frr version 8.0
+    frr defaults traditional
+    hostname spine2
+    log syslog informational
+    !
+    router bgp 65002
+    bgp router-id 10.1.0.2
+    bgp log-neighbor-changes
+    no bgp ebgp-requires-policy
+    exit
+    !
+    end
+    line vty
+    
+  daemons: |
+    bgpd=yes
+    ospfd=no
+    ospf6d=no
+    ripd=no
+    ripngd=no
+    isisd=no
+    pimd=no
+    ldpd=no
+    nhrpd=no
+    eigrpd=no
+    babeld=no
+    sharpd=no
+    pbrd=no
+    bfdd=no
+    fabricd=no
+    vrrpd=no
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: leaf1-config
+  namespace: bgp-lab
+data:
+  frr.conf: |
+    frr version 8.0
+    frr defaults traditional
+    hostname leaf1
+    log syslog informational
+    !
+    router bgp 65000
+    bgp router-id 10.2.0.1
+    bgp log-neighbor-changes
+    no bgp ebgp-requires-policy
+    exit
+    !
+    end
+    line vty
+    
+  daemons: |
+    bgpd=yes
+    ospfd=no
+    ospf6d=no
+    ripd=no
+    ripngd=no
+    isisd=no
+    pimd=no
+    ldpd=no
+    nhrpd=no
+    eigrpd=no
+    babeld=no
+    sharpd=no
+    pbrd=no
+    bfdd=no
+    fabricd=no
+    vrrpd=no
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: leaf2-config
+  namespace: bgp-lab
+data:
+  frr.conf: |
+    frr version 8.0
+    frr defaults traditional
+    hostname leaf2
+    log syslog informational
+    !
+    router bgp 65002
+    bgp router-id 10.2.0.2
+    bgp log-neighbor-changes
+    no bgp ebgp-requires-policy
+    exit
+    !
+    end
+    line vty
+    
+  daemons: |
+    bgpd=yes
+    ospfd=no
+    ospf6d=no
+    ripd=no
+    ripngd=no
+    isisd=no
+    pimd=no
+    ldpd=no
+    nhrpd=no
+    eigrpd=no
+    babeld=no
+    sharpd=no
+    pbrd=no
+    bfdd=no
+    fabricd=no
+    vrrpd=no
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: leaf3-config
+  namespace: bgp-lab
+data:
+  frr.conf: |
+    frr version 8.0
+    frr defaults traditional
+    hostname leaf3
+    log syslog informational
+    !
+    router bgp 65003
+    bgp router-id 10.2.0.3
+    bgp log-neighbor-changes
+    no bgp ebgp-requires-policy
+    exit
+    !
+    end
+    line vty
+    
+  daemons: |
+    bgpd=yes
+    ospfd=no
+    ospf6d=no
+    ripd=no
+    ripngd=no
+    isisd=no
+    pimd=no
+    ldpd=no
+    nhrpd=no
+    eigrpd=no
+    babeld=no
+    sharpd=no
+    pbrd=no
+    bfdd=no
+    fabricd=no
+    vrrpd=no
+
+# Pod Manifests
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: superspine1
+  namespace: bgp-lab
+  annotations:
+    bgp-as: "65000"
+    k8s.v1.cni.cncf.io/networks: '[
+      {"name": "superspine-spine1-net"},
+      {"name": "superspine-spine2-net"}
+    ]'
+spec:
+  containers:
+  - name: frr
+    image: frrouting/frr:latest
+    securityContext:
+      privileged: true
+      capabilities:
+        add: ["NET_ADMIN", "SYS_ADMIN"]
+    volumeMounts:
+    - name: frr-config
+      mountPath: /etc/frr/frr.conf
+      subPath: frr.conf
+    - name: frr-config
+      mountPath: /etc/frr/daemons
+      subPath: daemons
+    command: ["/bin/bash"]
+    args: ["-c", "/usr/lib/frr/frrinit.sh start && tail -f /dev/null"]
+  volumes:
+  - name: frr-config
+    configMap:
+      name: superspine1-config
+  restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: superspine2
+  namespace: bgp-lab
+  annotations:
+    bgp-as: "65000"
+    k8s.v1.cni.cncf.io/networks: '[
+      {"name": "superspine2-spine1-net"},
+      {"name": "superspine2-spine2-net"}
+    ]'
+spec:
+  containers:
+  - name: frr
+    image: frrouting/frr:latest
+    securityContext:
+      privileged: true
+      capabilities:
+        add: ["NET_ADMIN", "SYS_ADMIN"]
+    volumeMounts:
+    - name: frr-config
+      mountPath: /etc/frr/frr.conf
+      subPath: frr.conf
+    - name: frr-config
+      mountPath: /etc/frr/daemons
+      subPath: daemons
+    command: ["/bin/bash"]
+    args: ["-c", "/usr/lib/frr/frrinit.sh start && tail -f /dev/null"]
+  volumes:
+  - name: frr-config
+    configMap:
+      name: superspine2-config
+  restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: spine1
+  namespace: bgp-lab
+  annotations:
+    bgp-as: "65001"
+    k8s.v1.cni.cncf.io/networks: '[
+      {"name": "superspine-spine1-net"},
+      {"name": "superspine2-spine1-net"},
+      {"name": "spine1-leaf1-net"},
+      {"name": "spine1-leaf2-net"},
+      {"name": "spine1-leaf3-net"}
+    ]'
+spec:
+  containers:
+  - name: frr
+    image: frrouting/frr:latest
+    securityContext:
+      privileged: true
+      capabilities:
+        add: ["NET_ADMIN", "SYS_ADMIN"]
+    volumeMounts:
+    - name: frr-config
+      mountPath: /etc/frr/frr.conf
+      subPath: frr.conf
+    - name: frr-config
+      mountPath: /etc/frr/daemons
+      subPath: daemons
+    command: ["/bin/bash"]
+    args: ["-c", "/usr/lib/frr/frrinit.sh start && tail -f /dev/null"]
+  volumes:
+  - name: frr-config
+    configMap:
+      name: spine1-config
+  restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: spine2
+  namespace: bgp-lab
+  annotations:
+    bgp-as: "65002"
+    k8s.v1.cni.cncf.io/networks: '[
+      {"name": "superspine-spine2-net"},
+      {"name": "superspine2-spine2-net"},
+      {"name": "spine2-leaf1-net"},
+      {"name": "spine2-leaf2-net"},
+      {"name": "spine2-leaf3-net"}
+    ]'
+spec:
+  containers:
+  - name: frr
+    image: frrouting/frr:latest
+    securityContext:
+      privileged: true
+      capabilities:
+        add: ["NET_ADMIN", "SYS_ADMIN"]
+    volumeMounts:
+    - name: frr-config
+      mountPath: /etc/frr/frr.conf
+      subPath: frr.conf
+    - name: frr-config
+      mountPath: /etc/frr/daemons
+      subPath: daemons
+    command: ["/bin/bash"]
+    args: ["-c", "/usr/lib/frr/frrinit.sh start && tail -f /dev/null"]
+  volumes:
+  - name: frr-config
+    configMap:
+      name: spine2-config
+  restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: leaf1
+  namespace: bgp-lab
+  annotations:
+    bgp-as: "65101"
+    k8s.v1.cni.cncf.io/networks: '[
+      {"name": "spine1-leaf1-net"},
+      {"name": "spine2-leaf1-net"},
+      {"name": "leaf1-access-net"}
+    ]'
+spec:
+  containers:
+  - name: frr
+    image: frrouting/frr:latest
+    securityContext:
+      privileged: true
+      capabilities:
+        add: ["NET_ADMIN", "SYS_ADMIN"]
+    volumeMounts:
+    - name: frr-config
+      mountPath: /etc/frr/frr.conf
+      subPath: frr.conf
+    - name: frr-config
+      mountPath: /etc/frr/daemons
+      subPath: daemons
+    command: ["/bin/bash"]
+    args: ["-c", "/usr/lib/frr/frrinit.sh start && tail -f /dev/null"]
+  volumes:
+  - name: frr-config
+    configMap:
+      name: leaf1-config
+  restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: leaf2
+  namespace: bgp-lab
+  annotations:
+    bgp-as: "65102"
+    k8s.v1.cni.cncf.io/networks: '[
+      {"name": "spine1-leaf2-net"},
+      {"name": "spine2-leaf2-net"},
+      {"name": "leaf2-access-net"}
+    ]'
+spec:
+  containers:
+  - name: frr
+    image: frrouting/frr:latest
+    securityContext:
+      privileged: true
+      capabilities:
+        add: ["NET_ADMIN", "SYS_ADMIN"]
+    volumeMounts:
+    - name: frr-config
+      mountPath: /etc/frr/frr.conf
+      subPath: frr.conf
+    - name: frr-config
+      mountPath: /etc/frr/daemons
+      subPath: daemons
+    command: ["/bin/bash"]
+    args: ["-c", "/usr/lib/frr/frrinit.sh start && tail -f /dev/null"]
+  volumes:
+  - name: frr-config
+    configMap:
+      name: leaf2-config
+  restartPolicy: Always
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: leaf3
+  namespace: bgp-lab
+  annotations:
+    bgp-as: "65103"
+    k8s.v1.cni.cncf.io/networks: '[
+      {"name": "spine1-leaf3-net"},
+      {"name": "spine2-leaf3-net"},
+      {"name": "leaf3-access-net"}
+    ]'
+spec:
+  containers:
+  - name: frr
+    image: frrouting/frr:latest
+    securityContext:
+      privileged: true
+      capabilities:
+        add: ["NET_ADMIN", "SYS_ADMIN"]
+    volumeMounts:
+    - name: frr-config
+      mountPath: /etc/frr/frr.conf
+      subPath: frr.conf
+    - name: frr-config
+      mountPath: /etc/frr/daemons
+      subPath: daemons
+    command: ["/bin/bash"]
+    args: ["-c", "/usr/lib/frr/frrinit.sh start && tail -f /dev/null"]
+  volumes:
+  - name: frr-config
+    configMap:
+      name: leaf3-config
+  restartPolicy: Always
